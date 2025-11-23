@@ -1,6 +1,3 @@
-# =====================================
-# 1) IMPORTS
-# =====================================
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -30,7 +27,6 @@ for col in ['ProductRelated_Duration','BounceRates','ExitRates']:
     outliers = ((df[col] < lower) | (df[col] > upper)).mean()*100
     print(f"{col}: {outliers:.2f}% potential outliers")
 
-# Conversion rate by month
 conv_by_month = df.groupby('Month')['Revenue'].mean().sort_values()
 plt.figure(figsize=(8,4))
 sns.barplot(x=conv_by_month.index, y=conv_by_month.values)
@@ -139,4 +135,5 @@ print(classification_report(y_val, (y_val_xgb >= 0.5).astype(int)))
 explainer = shap.Explainer(best_xgb.predict, X_dev_top)
 shap_values = explainer(X_val_top)
 shap.plots.beeswarm(shap_values)
+
 shap.plots.waterfall(shap_values[0])
